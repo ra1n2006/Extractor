@@ -1,4 +1,4 @@
-from coordinate_extractor.regexMatcher import extract_coordinates
+from coordinate_extractor.regex_matcher import extract_coordinates
 
 """Читает пользовательский ввод и выводит оттуда координаты"""
 def readInput() -> None:
@@ -18,17 +18,17 @@ def readInput() -> None:
             with open(path, "r", encoding="utf-8") as file:
                 text = file.read()
         except FileNotFoundError:
-            print("Файл не найден.")
+            print("Файл не найден")
             return
 
     else:
-        print("Неверный выбор.")
+        print("Неверный выбор")
         return
 
     coordinates = extract_coordinates(text)
 
     if not coordinates:
-        print("Координаты не найдены.")
+        print("Координаты во входных данных не найдены")
         return
     for i in extract_coordinates(text):
         print(f'{i[0]}:')

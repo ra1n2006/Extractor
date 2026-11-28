@@ -28,15 +28,23 @@ REGEX_GSK_2011_XYZ = rf'({REGEX_SURFACE}\s+Z:{FLOAT_NUMBER})'
 """Координаты в формате MGRS"""
 REGEX_MGRS = rf'({MGRS_ZONE}\s*{MGRS_SQUARE}\s*({MGRS_DIGITS}|{MGRS_DIGITS_SPACE}))\b'
 
-regex_list=[REGEX_GPS, REGEX_GPS_MIN_SEC, REGEX_SURFACE, REGEX_GSK_2011, REGEX_GSK_2011_XYZ, REGEX_MGRS]
+regex_dict = {
+    "GPS": REGEX_GPS,
+    "GPS_MIN_SEC": REGEX_GPS_MIN_SEC,
+    "SURFACE CK 42": REGEX_SURFACE,
+    "GSK 2011": REGEX_GSK_2011,
+    "GSK 2011 XYZ": REGEX_GSK_2011_XYZ,
+    "MGRS": REGEX_MGRS
+}
 
-def extract_coordinates(data: str) -> list[str]:
+"""Регулярным выражением находит координаты в заданной строке"""
+def extract_coordinates(data: str) -> list[tuple[str, str]]:
     cords = []
-    for regex in regex_list:
-        res = re.finditer(regex, data)
+    for type, pattern in regex_dict.items():
+        res = re.finditer(pattern, data)
 
         for r in res:
-            cords.append(r.group(0))
+            cords.append((type, r.group(0)))
 
     return cords
 

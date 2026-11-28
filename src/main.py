@@ -1,5 +1,6 @@
 from cli.cli import readInput
 
+
 def main():
     readInput()
 
