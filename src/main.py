@@ -1,0 +1,5 @@
+import
+
+def readInput():
+    print()
+
