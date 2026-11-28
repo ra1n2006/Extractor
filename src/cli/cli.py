@@ -1,15 +1,15 @@
 from coordinate_extractor.regex_matcher import extract_coordinates
 
 """Читает пользовательский ввод и выводит оттуда координаты"""
-def readInput() -> None:
+def read_input() -> None:
     print("Выберите источник данных:")
     print("1 — Пользовательский ввод")
     print("2 — Чтение из файла")
 
-    choice = input("Введите число")
+    choice = input("Введите число\n")
 
     if choice == "1":
-        text = input("Введите текст")
+        text = input("Введите текст\n")
 
     elif choice == "2":
         path = input("Введите путь к файлу").strip('"')
