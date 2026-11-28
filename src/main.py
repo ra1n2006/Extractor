@@ -1,5 +1,9 @@
-import
+from cli.cli import readInput
 
-def readInput():
-    print()
+def main():
+    readInput()
+
+if __name__ == "__main__":
+    main()
+
 

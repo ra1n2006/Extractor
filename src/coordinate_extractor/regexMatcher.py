@@ -6,6 +6,11 @@ DOUBLE_DIGIT = r'\d\d'
 REGEX_GPS_MIN_SEC_SINGLE = rf'({DOUBLE_DIGIT}°{DOUBLE_DIGIT}\'{DOUBLE_DIGIT}(\.\d+)?\")'
 FLOAT_NUMBER = r'(\d+(\.\d+)?)'
 HEIGHT=rf'({FLOAT_NUMBER}\s*[МмMm])'
+MGRS_ZONE = r'[C-HJ-NP-X]'
+MGRS_SQUARE = r'[A-HJ-NP-Z][A-HJ-NP-V]'
+MGRS_DIGITS = r'\d{10}|\d{8}|\d{6}|\d{4}|\d{2}'
+MGRS_DIGITS_SPACE = r'\d\s+\d|\d{2}\s+\d{2}|\d{3}\s+\d{3}|\d{4}\s+\d{4}|\d{5}\s+\d{5}'
+
 
 """Десятичные GPS-координаты"""
 REGEX_GPS = rf'({DECIMAL_COORD}(\s*,\s*|\s+){DECIMAL_COORD})'
@@ -18,12 +23,12 @@ REGEX_SURFACE = rf'(X:\s*{FLOAT_NUMBER}\s*Y:\s*{FLOAT_NUMBER})'
 
 """Координаты в формате ГСК-2011"""
 REGEX_GSK_2011 = rf'({REGEX_GPS_MIN_SEC_SINGLE}\s+с\.ш\.\s+{REGEX_GPS_MIN_SEC_SINGLE}\s+в\.д\.\s+{HEIGHT})'
-REGEX_GSK_2011_SURFACE = rf'({REGEX_SURFACE}\s+Z:{FLOAT_NUMBER})'
+REGEX_GSK_2011_XYZ = rf'({REGEX_SURFACE}\s+Z:{FLOAT_NUMBER})'
 
 """Координаты в формате MGRS"""
-REGEX_MGRS = r'(\d{1,2}[C-HJ-NP-X]\s*[A-HJ-NP-Z][A-HJ-NP-V]\s*(\d{10}|\d{8}|\d{6}|\d{4}|\d{2}))\b'
+REGEX_MGRS = rf'({MGRS_ZONE}\s*{MGRS_SQUARE}\s*({MGRS_DIGITS}|{MGRS_DIGITS_SPACE}))\b'
 
-regex_list=[REGEX_GPS, REGEX_GPS_MIN_SEC, REGEX_SURFACE, REGEX_GSK_2011, REGEX_GSK_2011_SURFACE, REGEX_MGRS]
+regex_list=[REGEX_GPS, REGEX_GPS_MIN_SEC, REGEX_SURFACE, REGEX_GSK_2011, REGEX_GSK_2011_XYZ, REGEX_MGRS]
 
 def extract_coordinates(data: str) -> list[str]:
     cords = []
